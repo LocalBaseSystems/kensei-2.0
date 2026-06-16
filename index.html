@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kensei Martial Arts &amp; Fitness | Red Deer, AB</title>
+  <meta name="description" content="Red Deer's premier martial arts school. Kickboxing, Jiu-Jitsu, MMA, Personal Training &amp; more. All levels welcome. Try your first week free."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Geist:wght@400;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'surface':                  '#12131a',
+            'surface-dim':              '#0d0e15',
+            'surface-container-lowest': '#0d0e15',
+            'surface-container-low':    '#1a1b22',
+            'surface-container':        '#1e1f26',
+            'surface-container-high':   '#292931',
+            'surface-container-highest':'#33343c',
+            'on-surface':               '#e3e1ec',
+            'on-surface-variant':       '#c4c7c7',
+            'outline-variant':          '#444748',
+            'on-primary-fixed':         '#1c1b1b',
+            'background':               '#12131a',
+            'on-background':            '#e3e1ec',
+            'blood-red':                '#8B0000',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Geist', sans-serif; background: #12131a; color: #e3e1ec; overflow-x: hidden; }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle; font-size: 18px;
+    }
+
+    /* ── Keyframes ── */
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:none; } }
+    @keyframes fadeLeft { from { opacity:0; transform:translateX(-50px); } to { opacity:1; transform:none; } }
+    @keyframes fadeRight{ from { opacity:0; transform:translateX(50px);  } to { opacity:1; transform:none; } }
+    @keyframes slideDown{ from { opacity:0; transform:translateY(-14px); } to { opacity:1; transform:none; } }
+    @keyframes scaleIn  { from { opacity:0; transform:scale(0.9);        } to { opacity:1; transform:none; } }
+    @keyframes lineGrow { from { width:0; } to { width:3rem; } }
+    @keyframes kenBurns { 0% { transform:scale(1.08); } 100% { transform:scale(1); } }
+    @keyframes redPulse {
+      0%,100% { box-shadow:0 0 0 0 rgba(139,0,0,.5); }
+      50%      { box-shadow:0 0 24px 8px rgba(139,0,0,.15); }
+    }
+    @keyframes shimmer {
+      0%   { background-position:-200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes menuIn  { from { transform:translateX(100%); } to { transform:translateX(0); } }
+    @keyframes menuOut { from { transform:translateX(0); } to { transform:translateX(100%); } }
+
+    /* ── Hero entrance (CSS, fires on load) ── */
+    .h-badge { animation: slideDown .6s ease .15s both; }
+    .h-head  { animation: fadeUp   .8s ease .3s  both; }
+    .h-body  { animation: fadeUp   .8s ease .45s both; }
+    .h-list  { animation: fadeUp   .8s ease .6s  both; }
+    .h-cta   { animation: fadeUp   .8s ease .75s both; }
+    .h-img   { animation: scaleIn  1.2s cubic-bezier(.77,0,.175,1) .2s both; }
+    .h-img img { animation: kenBurns 9s ease-in-out alternate infinite; }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity:0;
+      transform:translateY(36px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.fl { transform:translateX(-48px); }
+    .reveal.fr { transform:translateX( 48px); }
+    .reveal.sc { transform:scale(.92); }
+    .reveal.visible { opacity:1; transform:none; }
+    .d1 { transition-delay:.1s; }
+    .d2 { transition-delay:.2s; }
+    .d3 { transition-delay:.3s; }
+    .d4 { transition-delay:.4s; }
+
+    /* ── Accent line ── */
+    .accent-line {
+      height:3px; width:0; background:#8B0000;
+      transition:width .9s cubic-bezier(.77,0,.175,1);
+      margin-bottom:1.5rem;
+    }
+    .accent-line.visible { width:3rem; }
+
+    /* ── Nav ── */
+    #main-nav { transition: background .3s ease, box-shadow .3s ease; }
+    #main-nav.scrolled { background:#0d0e15; box-shadow:0 2px 40px rgba(0,0,0,.7); }
+
+    .nav-link { position:relative; padding-bottom:4px; }
+    .nav-link::after {
+      content:''; position:absolute; bottom:0; left:0;
+      width:0; height:2px; background:#8B0000;
+      transition:width .3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after { width:100%; }
+    .nav-link.active { color:#fff; }
+
+    /* ── Buttons ── */
+    .btn-red {
+      position:relative; overflow:hidden;
+      background:#8B0000; color:#fff;
+      transition:background .25s ease, transform .15s ease;
+    }
+    .btn-red::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);
+      background-size:200% auto; opacity:0;
+    }
+    .btn-red:hover { background:#a50000; }
+    .btn-red:hover::after { opacity:1; animation:shimmer .7s linear; }
+    .btn-red:active { transform:scale(.97); }
+
+    .btn-ghost {
+      border:1px solid rgba(68,71,72,.5); color:#c4c7c7;
+      transition:border-color .25s ease, color .25s ease;
+    }
+    .btn-ghost:hover { border-color:rgba(139,0,0,.5); color:#fff; }
+
+    /* ── Discipline number ── */
+    .disc-num {
+      font-family:'Sora',sans-serif;
+      font-size:clamp(100px,14vw,200px);
+      font-weight:800; line-height:1;
+      color:rgba(255,255,255,.03);
+      user-select:none; pointer-events:none;
+      transition:color .5s ease;
+    }
+    article:hover .disc-num { color:rgba(139,0,0,.05); }
+
+    /* ── Cards ── */
+    .step-card { transition:border-color .3s ease, transform .3s ease, box-shadow .3s ease; }
+    .step-card:hover { transform:translateY(-5px); box-shadow:0 18px 48px rgba(139,0,0,.12); }
+
+    .review-card { transition:border-color .3s ease, transform .3s ease; }
+    .review-card:hover { transform:translateY(-5px); }
+
+    /* ── Mobile menu ── */
+    #mob-menu {
+      position:fixed; top:0; right:0; height:100%; width:320px; max-width:85vw;
+      background:#0d0e15; border-left:1px solid rgba(68,71,72,.3);
+      z-index:60; display:flex; flex-direction:column;
+      transform:translateX(100%); transition:transform .35s cubic-bezier(.77,0,.175,1);
+    }
+    #mob-menu.open { transform:translateX(0); }
+    #mob-overlay {
+      position:fixed; inset:0; background:rgba(0,0,0,.7);
+      z-index:50; opacity:0; pointer-events:none;
+      transition:opacity .35s ease; backdrop-filter:blur(3px);
+    }
+    #mob-overlay.open { opacity:1; pointer-events:auto; }
+
+    .mob-link {
+      display:flex; align-items:center;
+      padding:.85rem 1.5rem;
+      font-family:'Geist',sans-serif; font-size:.75rem;
+      font-weight:600; text-transform:uppercase; letter-spacing:.15em;
+      color:#c4c7c7; border-left:2px solid transparent;
+      transition:color .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .mob-link:hover,
+    .mob-link.active { color:#fff; border-color:#8B0000; background:rgba(139,0,0,.06); }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width:5px; }
+    ::-webkit-scrollbar-track { background:#0d0e15; }
+    ::-webkit-scrollbar-thumb { background:#8B0000; border-radius:2px; }
+
+    /* ── Map pulse ── */
+    .map-pin { animation:redPulse 2.5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="dark">
+
+<!-- Mobile overlay -->
+<div id="mob-overlay" onclick="closeMenu()"></div>
+
+<!-- Mobile drawer -->
+<div id="mob-menu">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;border-bottom:1px solid rgba(68,71,72,.25);">
+    <img src="screen.png" alt="Kensei" style="height:2.75rem;width:auto;filter:brightness(0) invert(1);opacity:.9;"/>
+    <button onclick="closeMenu()" style="color:#c4c7c7;background:none;border:none;cursor:pointer;display:flex;align-items:center;">
+      <span class="material-symbols-outlined" style="font-size:28px;">close</span>
+    </button>
+  </div>
+  <nav style="flex:1;overflow-y:auto;padding:1rem 0;">
+    <a href="#"       class="mob-link active"  onclick="closeMenu()">Home</a>
+    <a href="#about"  class="mob-link"          onclick="closeMenu()">About</a>
+    <a href="#programs" class="mob-link"        onclick="closeMenu()">Programs</a>
+    <a href="#process"  class="mob-link"        onclick="closeMenu()">Get Started</a>
+    <a href="#reviews"  class="mob-link"        onclick="closeMenu()">Reviews</a>
+    <a href="#location" class="mob-link"        onclick="closeMenu()">Location</a>
+  </nav>
+  <div style="padding:1.25rem;border-top:1px solid rgba(68,71,72,.25);">
+    <a href="tel:4033437900" class="btn-red" style="display:flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem;font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;text-decoration:none;">
+      <span class="material-symbols-outlined" style="font-size:16px;">phone</span>
+      Call Now — (403) 343-7900
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ HEADER ═══════════════════════════════════════════ -->
+<header style="width:100%;position:relative;z-index:40;">
+
+  <!-- Top info bar -->
+  <div style="background:#0d0e15;border-bottom:1px solid rgba(68,71,72,.2);">
+    <div style="max-width:1440px;margin:0 auto;padding:.625rem 1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem 2.5rem;">
+        <a href="tel:4033437900" style="display:flex;align-items:center;gap:.5rem;text-decoration:none;transition:opacity .2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
+          <span class="material-symbols-outlined" style="color:#8B0000;font-size:15px;">phone</span>
+          <span style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#c4c7c7;">(403) 343-7900</span>
+        </a>
+        <a href="mailto:kensei_mma@yahoo.ca" style="display:flex;align-items:center;gap:.5rem;text-decoration:none;transition:opacity .2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
+          <span class="material-symbols-outlined" style="color:#8B0000;font-size:15px;">mail</span>
+          <span style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#c4c7c7;">kensei_mma@yahoo.ca</span>
+        </a>
+        <div style="display:flex;align-items:center;gap:.5rem;">
+          <span class="material-symbols-outlined" style="color:#8B0000;font-size:15px;">location_on</span>
+          <span style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#c4c7c7;">4768 Riverside Dr Unit 2, Red Deer, AB</span>
+        </div>
+      </div>
+      <span style="font-family:'Geist',sans-serif;font-size:.65rem;text-transform:uppercase;letter-spacing:.25em;color:rgba(196,199,199,.35);font-style:italic;display:none;" class="lg-show">Forging Champions Daily</span>
+    </div>
+  </div>
+
+  <!-- Main nav -->
+  <nav id="main-nav" style="background:#12131a;border-bottom:1px solid rgba(68,71,72,.2);position:sticky;top:0;z-index:40;">
+    <div style="max-width:1440px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:5rem;">
+
+      <a href="#" style="display:flex;align-items:center;height:100%;padding:.5rem 0;flex-shrink:0;">
+        <img src="screen.png" alt="Kensei Martial Arts &amp; Fitness"
+             style="height:3.5rem;width:auto;filter:brightness(0) invert(1);opacity:.92;transition:opacity .25s ease, transform .25s ease;"
+             onmouseover="this.style.opacity='.7';this.style.transform='scale(1.04)'"
+             onmouseout="this.style.opacity='.92';this.style.transform='scale(1)'"/>
+      </a>
+
+      <ul style="display:none;align-items:center;gap:2.5rem;list-style:none;" id="desktop-links">
+        <li><a href="#"         class="nav-link active" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#fff;text-decoration:none;transition:color .2s ease;">Home</a></li>
+        <li><a href="#about"    class="nav-link" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#c4c7c7;text-decoration:none;transition:color .2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c7c7'">About</a></li>
+        <li><a href="#programs" class="nav-link" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#c4c7c7;text-decoration:none;transition:color .2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c7c7'">Programs</a></li>
+        <li><a href="#process"  class="nav-link" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#c4c7c7;text-decoration:none;transition:color .2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c7c7'">Get Started</a></li>
+        <li><a href="#reviews"  class="nav-link" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#c4c7c7;text-decoration:none;transition:color .2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c7c7'">Reviews</a></li>
+        <li><a href="#location" class="nav-link" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#c4c7c7;text-decoration:none;transition:color .2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c7c7'">Location</a></li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <button id="mob-toggle" onclick="openMenu()" style="background:none;border:none;cursor:pointer;color:#c4c7c7;display:flex;align-items:center;transition:color .2s;" onmouseover="this.style.color='#8B0000'" onmouseout="this.style.color='#c4c7c7'">
+          <span class="material-symbols-outlined" style="font-size:30px;">menu</span>
+        </button>
+        <a href="tel:4033437900" id="nav-cta" class="btn-red" style="display:none;align-items:center;gap:.5rem;padding:.875rem 2rem;font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;text-decoration:none;">
+          Join Today
+          <span class="material-symbols-outlined" style="font-size:15px;">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ═══════════════════════════════════════════ HERO ═══════════════════════════════════════════ -->
+<section style="position:relative;min-height:calc(100vh - 5rem);display:flex;flex-wrap:wrap;background:#12131a;overflow:hidden;">
+
+  <!-- Left: Content -->
+  <div style="width:100%;display:flex;align-items:center;justify-content:center;padding:5rem 1.5rem;position:relative;z-index:2;" id="hero-left">
+    <div style="max-width:36rem;width:100%;">
+
+      <!-- Badge -->
+      <div class="h-badge" style="display:flex;align-items:center;gap:.75rem;margin-bottom:2.25rem;">
+        <div style="display:flex;gap:2px;color:#FFD700;">
+          <span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+        </div>
+        <span style="font-family:'Geist',sans-serif;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.22em;color:rgba(196,199,199,.65);">5.0 · 150+ Google Reviews</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="h-head" style="font-family:'Sora',sans-serif;font-weight:800;color:#fff;text-transform:uppercase;line-height:1.05;letter-spacing:-.02em;font-size:clamp(2.25rem,5vw,3.75rem);margin-bottom:1.75rem;">
+        Red Deer Martial Arts —<br/>
+        <span style="color:#8B0000;">Real Training</span><br/>
+        for Real People
+      </h1>
+
+      <!-- Body -->
+      <p class="h-body" style="font-family:'Geist',sans-serif;font-size:1rem;line-height:1.7;color:rgba(196,199,199,.8);margin-bottom:2.25rem;max-width:38ch;">
+        Martial arts school in Red Deer, Alberta. Whether you're picking up gloves for the first time or want to push past a plateau, there's a class built for where you're at. Kickboxing, jiu-jitsu, MMA, personal training — all under one roof. Try your first week free.
+      </p>
+
+      <!-- Feature list -->
+      <ul class="h-list" style="display:grid;grid-template-columns:1fr 1fr;gap:.875rem 1.5rem;margin-bottom:2.5rem;list-style:none;">
+        <li style="display:flex;align-items:center;gap:.625rem;">
+          <span style="color:#8B0000;font-weight:700;font-size:1.1rem;line-height:1;flex-shrink:0;">—</span>
+          <span style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#e3e1ec;">All Levels Welcome</span>
+        </li>
+        <li style="display:flex;align-items:center;gap:.625rem;">
+          <span style="color:#8B0000;font-weight:700;font-size:1.1rem;line-height:1;flex-shrink:0;">—</span>
+          <span style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#e3e1ec;">Coach-Led Classes</span>
+        </li>
+        <li style="display:flex;align-items:center;gap:.625rem;">
+          <span style="color:#8B0000;font-weight:700;font-size:1.1rem;line-height:1;flex-shrink:0;">—</span>
+          <span style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#e3e1ec;">BJJ, MMA &amp; Kickboxing</span>
+        </li>
+        <li style="display:flex;align-items:center;gap:.625rem;">
+          <span style="color:#8B0000;font-weight:700;font-size:1.1rem;line-height:1;flex-shrink:0;">—</span>
+          <span style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#e3e1ec;">20+ Years Experience</span>
+        </li>
+      </ul>
+
+      <!-- CTAs -->
+      <div class="h-cta" style="display:flex;flex-wrap:wrap;gap:.875rem;">
+        <a href="tel:4033437900" class="btn-red" style="display:inline-flex;align-items:center;justify-content:center;gap:.625rem;padding:1.25rem 2.5rem;font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;text-decoration:none;"
+           onmouseover="this.querySelector('.arrow-icon').style.transform='translateX(4px)'"
+           onmouseout="this.querySelector('.arrow-icon').style.transform='translateX(0)'">
+          Call Now — (403) 343-7900
+          <span class="material-symbols-outlined arrow-icon" style="font-size:16px;transition:transform .25s ease;">arrow_forward</span>
+        </a>
+        <a href="#programs" class="btn-ghost" style="display:inline-flex;align-items:center;justify-content:center;padding:1.25rem 2rem;font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;text-decoration:none;">
+          View Programs
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Image -->
+  <div class="h-img" style="width:100%;position:relative;height:50vh;overflow:hidden;" id="hero-right">
+    <img src="https://lh3.googleusercontent.com/aida/AP1WRLsD01R42BCFFsp7HuIrO2bn2j2h9WsinDv1EVvYYuhq-f9tQM_nHD2iBLGVftmaOQl9if1LpzRhQjwhXIF1q8SGrX_4eB1n1tah8oAxSf786o1eH_IiB2FWBf69-7q2ogl0_vnpMWn5J7N2axuFhWB-kH1EU7Xj-nKlw9zeHcutdO6v3c9Io5dMyHVFOwajyf8W9zXqdj266mrn6QlPv1sbCI0UxC90bVyljjoY2e_PO-79JDMO5ZB4rDiH"
+         alt="Focused training at Kensei Martial Arts"
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.2);opacity:.88;"/>
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,#12131a 0%,rgba(18,19,26,.25) 50%,transparent 100%);pointer-events:none;"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(139,0,0,.08));pointer-events:none;"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ STATS BAR ═══════════════════════════════════════════ -->
+<div style="background:#0d0e15;border-top:1px solid rgba(68,71,72,.2);border-bottom:1px solid rgba(68,71,72,.2);padding:3rem 1.5rem;">
+  <div style="max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;" id="stats-grid">
+    <div class="reveal d1" style="text-align:center;">
+      <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2.5rem,5vw,3.75rem);color:#fff;line-height:1;" data-count="20" data-suffix="+">0+</div>
+      <div style="font-family:'Geist',sans-serif;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:rgba(196,199,199,.5);margin-top:.5rem;">Years on the Mat</div>
+    </div>
+    <div class="reveal d2" style="text-align:center;">
+      <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2.5rem,5vw,3.75rem);color:#fff;line-height:1;" data-count="150" data-suffix="+">0+</div>
+      <div style="font-family:'Geist',sans-serif;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:rgba(196,199,199,.5);margin-top:.5rem;">5-Star Reviews</div>
+    </div>
+    <div class="reveal d3" style="text-align:center;">
+      <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2.5rem,5vw,3.75rem);color:#fff;line-height:1;" data-count="5" data-suffix="">0</div>
+      <div style="font-family:'Geist',sans-serif;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:rgba(196,199,199,.5);margin-top:.5rem;">Disciplines Offered</div>
+    </div>
+    <div class="reveal d4" style="text-align:center;">
+      <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2.5rem,5vw,3.75rem);color:#8B0000;line-height:1;">Free</div>
+      <div style="font-family:'Geist',sans-serif;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:rgba(196,199,199,.5);margin-top:.5rem;">First Week Trial</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PROGRAMS ═══════════════════════════════════════════ -->
+<section id="programs" style="background:#12131a;">
+
+  <!-- Section header -->
+  <div style="padding:6rem 1.5rem 4rem;">
+    <div style="max-width:1440px;margin:0 auto;">
+      <div class="reveal">
+        <div class="accent-line"></div>
+        <h2 style="font-family:'Sora',sans-serif;font-weight:800;color:#fff;text-transform:uppercase;line-height:1.08;letter-spacing:-.02em;font-size:clamp(2rem,4.5vw,3.5rem);margin-bottom:1.25rem;">
+          Everything We Offer in Red Deer —<br/>Under One Roof
+        </h2>
+        <p style="font-family:'Geist',sans-serif;font-size:1.05rem;line-height:1.65;color:rgba(196,199,199,.8);max-width:42ch;">
+          From first-time beginners to serious competitors, our martial arts school in Red Deer has a program built around what you actually want to get out of training.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 01 Personal Training ── -->
+  <article style="position:relative;border-top:1px solid rgba(68,71,72,.15);overflow:hidden;display:flex;flex-wrap:wrap;" class="disc-article">
+    <div class="disc-num" style="position:absolute;top:-1rem;left:.5rem;z-index:0;">01</div>
+    <div style="width:100%;display:flex;align-items:center;padding:5rem 1.5rem;position:relative;z-index:2;" class="disc-text">
+      <div style="max-width:38rem;">
+        <div style="font-family:'Geist',sans-serif;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.25em;color:#8B0000;margin-bottom:1.25rem;">Personal Training</div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;color:#fff;text-transform:uppercase;line-height:1.15;letter-spacing:-.01em;font-size:clamp(1.4rem,2.8vw,2rem);margin-bottom:1.5rem;">
+          Red Deer's Personal Training Team That Trains You Like an Athlete
+        </h3>
+        <p style="font-family:'Geist',sans-serif;font-size:.925rem;line-height:1.72;color:rgba(196,199,199,.85);margin-bottom:2rem;">
+          A lot of people in Red Deer have tried the gym thing on their own — and two months later the membership is just a guilt charge on the bank statement. That's not a motivation problem, it's a structure problem. Our personal trainers build a program around your goals, your schedule, and where you're starting from. Strength training, weight management, weight loss coaching — all in one focused plan. Come in for a free consult.
+        </p>
+        <a href="tel:4033437900" class="btn-red" style="display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 1.75rem;font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;text-decoration:none;"
+           onmouseover="this.querySelector('span').style.transform='translateX(4px)'"
+           onmouseout="this.querySelector('span').style.transform='translateX(0)'">
+          Free Consult <span class="material-symbols-outlined" style="font-size:15px;transition:transform .25s ease;">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+    <div style="width:100%;position:relative;height:22rem;overflow:hidden;" class="disc-img">
+      <img src="https://lh3.googleusercontent.com/aida/AP1WRLuJxYwGgMPKl6aj-Mg_0CjP_lpqA7gt5zJ6pXMqwdXd3siekbCbJiL0Te3YE-3BcyV880hD4ZZWkHbXX4eE7OyGbgzpzC1_023EKpk0Trg5W7HXB2e9_s0Z2e4jy-9EPx204nzxSden71YMA52zQAK2oYaaJyF6x-goGY7OXciVtkbDY9KM-8__vrLSNQ3NVxmHPjjD3Trp3e5Mc5kpG8YYTkQYytwoux3l9hDqW8I3MdoEG6bCC5qKiCNG"
+           alt="Red Deer Personal Training"
+           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.1);transition:filter .7s ease, transform .7s ease;"/>
+    </div>
+  </article>
+
+  <!-- ── 02 Kickboxing ── -->
+  <article style="position:relative;border-top:1px solid rgba(68,71,72,.15);overflow:hidden;display:flex;flex-wrap:wrap;" class="disc-article disc-reverse">
+    <div class="disc-num" style="position:absolute;top:-1rem;right:.5rem;z-index:0;text-align:right;">02</div>
+    <div style="width:100%;display:flex;align-items:center;padding:5rem 1.5rem;position:relative;z-index:2;" class="disc-text">
+      <div style="max-width:38rem;">
+        <div style="font-family:'Geist',sans-serif;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.25em;color:#8B0000;margin-bottom:1.25rem;">Kickboxing</div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;color:#fff;text-transform:uppercase;line-height:1.15;letter-spacing:-.01em;font-size:clamp(1.4rem,2.8vw,2rem);margin-bottom:1.5rem;">
+          Red Deer's Go-To Kickboxing Classes for Every Fitness Level
+        </h3>
+        <p style="font-family:'Geist',sans-serif;font-size:.925rem;line-height:1.72;color:rgba(196,199,199,.85);margin-bottom:2rem;">
+          Winters in Red Deer are long and it's easy to let your routine fall apart by February. Kickboxing keeps you showing up because you actually want to be there. We run classes for beginners, teens, kids, and experienced strikers — cardio kickboxing, fitness kickboxing, private lessons, and more. Whatever brought you in, the program meets you where you are.
+        </p>
+        <a href="tel:4033437900" class="btn-red" style="display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 1.75rem;font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;text-decoration:none;"
+           onmouseover="this.querySelector('span').style.transform='translateX(4px)'"
+           onmouseout="this.querySelector('span').style.transform='translateX(0)'">
+          Try a Class <span class="material-symbols-outlined" style="font-size:15px;transition:transform .25s ease;">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+    <div style="width:100%;position:relative;height:22rem;overflow:hidden;" class="disc-img">
+      <img src="https://lh3.googleusercontent.com/aida/AP1WRLu1pu3bZvgIN2g5_UdyPretV-bKcLjNzA2hqRgJVyTmBCXfUasBY_lIFXmkh4g5CMaewwyhkGj6IsFdEaHaJ1BI9lbOIN9jINCgWXy8NnvMPby_C3F_n9dKPPDjDznDk0rR8uu51Sx2aSuTFyJyCd5ShwIYYQMIl8gmMQpSUnaJUtl-e5fEWN7ATHMTDnu7EtINRS5KDotjeWUyQFWQ0gzpVTsGRt2bGJ10KnLfGs5N01J4_uZWBI2EC_0_"
+           alt="Red Deer Kickboxing"
+           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.1);transition:filter .7s ease, transform .7s ease;"/>
+    </div>
+  </article>
+
+  <!-- ── 03 Jiu-Jitsu ── -->
+  <article style="position:relative;border-top:1px solid rgba(68,71,72,.15);overflow:hidden;display:flex;flex-wrap:wrap;" class="disc-article">
+    <div class="disc-num" style="position:absolute;top:-1rem;left:.5rem;z-index:0;">03</div>
+    <div style="width:100%;display:flex;align-items:center;padding:5rem 1.5rem;position:relative;z-index:2;" class="disc-text">
+      <div style="max-width:38rem;">
+        <div style="font-family:'Geist',sans-serif;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.25em;color:#8B0000;margin-bottom:1.25rem;">Brazilian Jiu-Jitsu</div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;color:#fff;text-transform:uppercase;line-height:1.15;letter-spacing:-.01em;font-size:clamp(1.4rem,2.8vw,2rem);margin-bottom:1.5rem;">
+          Trusted Jiu-Jitsu Training in Red Deer for Adults and Beginners
+        </h3>
+        <p style="font-family:'Geist',sans-serif;font-size:.925rem;line-height:1.72;color:rgba(196,199,199,.85);margin-bottom:2rem;">
+          Jiu-jitsu looks technical from the outside but it's one of the most practical and addictive martial arts you can train — and most people who start can't imagine stopping. We offer adult classes, beginner programs, sparring sessions, private lessons, and strength and conditioning built for grapplers. Red Deer has a strong grappling community and we've been part of building it.
+        </p>
+        <a href="tel:4033437900" class="btn-red" style="display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 1.75rem;font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;text-decoration:none;"
+           onmouseover="this.querySelector('span').style.transform='translateX(4px)'"
+           onmouseout="this.querySelector('span').style.transform='translateX(0)'">
+          Free Trial <span class="material-symbols-outlined" style="font-size:15px;transition:transform .25s ease;">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+    <div style="width:100%;position:relative;height:22rem;overflow:hidden;" class="disc-img">
+      <img src="https://lh3.googleusercontent.com/aida/AP1WRLvK1j4UGo7Dx1GmpnNpCAFKHeP7_mIFhjCBKlrckjETHuXktT7X1DAM5TK0WgPzkWBTAItLRuHcAWW5JLr-jc8Rlx8246ur9brbhxOIvbMEU35Pn7Y6_JXU9s9NWjIRHwqkpfqhn06dVEQUiTfDqJu3oQP88BLneyuZpKnPvF7EAc7C1t_jxlwYbxN3HZajM40wgvAyqVE99jqglWE_sGBSVHYVXJCcYz11fQp9QxhfTxdUlCQaEoXK11r-"
+           alt="Red Deer Jiu-Jitsu"
+           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.1);transition:filter .7s ease, transform .7s ease;"/>
+    </div>
+  </article>
+
+  <!-- ── 04 Nutrition ── -->
+  <article style="position:relative;border-top:1px solid rgba(68,71,72,.15);overflow:hidden;display:flex;flex-wrap:wrap;" class="disc-article disc-reverse">
+    <div class="disc-num" style="position:absolute;top:-1rem;right:.5rem;z-index:0;text-align:right;">04</div>
+    <div style="width:100%;display:flex;align-items:center;padding:5rem 1.5rem;position:relative;z-index:2;" class="disc-text">
+      <div style="max-width:38rem;">
+        <div style="font-family:'Geist',sans-serif;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.25em;color:#8B0000;margin-bottom:1.25rem;">Nutrition Coaching</div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;color:#fff;text-transform:uppercase;line-height:1.15;letter-spacing:-.01em;font-size:clamp(1.4rem,2.8vw,2rem);margin-bottom:1.5rem;">
+          Nutrition Coaching in Red Deer That Works With the Way You Train
+        </h3>
+        <p style="font-family:'Geist',sans-serif;font-size:.925rem;line-height:1.72;color:rgba(196,199,199,.85);margin-bottom:2rem;">
+          You can train five days a week and barely move the needle if your nutrition isn't lined up with your effort. Our nutrition counseling and coaching runs alongside your physical training — practical, specific to you, and built around habits that actually stick. Whether you're an athlete or just getting started, nutrition coaching is what makes the training pay off.
+        </p>
+        <a href="tel:4033437900" class="btn-red" style="display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 1.75rem;font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;text-decoration:none;"
+           onmouseover="this.querySelector('span').style.transform='translateX(4px)'"
+           onmouseout="this.querySelector('span').style.transform='translateX(0)'">
+          Book Consult <span class="material-symbols-outlined" style="font-size:15px;transition:transform .25s ease;">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+    <div style="width:100%;position:relative;height:22rem;overflow:hidden;" class="disc-img">
+      <img src="https://lh3.googleusercontent.com/aida/AP1WRLt-8IEwA8Nxuvpdx0IJ4BCOBjBEVt3qGR06pTEWmU7Rh66zMwlwj3bB94XU_J5sfIMgYOyeVrm-ODPyROrZXm9Gl7pKlqJheUUziM-nLiNP_nqvZ-GUlFO-RpEVYm3GPFKblIqjXLmzXpk326JjVo_Hbclx3A8a3tQpLJDndOe82N--awYzKyqbU0nrpxXf6WtTPcf-JTSDSMLC8O7VY05BG03fGAg1DJeLcCCguydnFsLBxXQaztNSTjc"
+           alt="Red Deer Nutrition Coaching"
+           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.1);transition:filter .7s ease, transform .7s ease;"/>
+    </div>
+  </article>
+
+  <!-- ── 05 Gear ── -->
+  <article style="position:relative;border-top:1px solid rgba(68,71,72,.15);border-bottom:1px solid rgba(68,71,72,.15);overflow:hidden;display:flex;flex-wrap:wrap;" class="disc-article">
+    <div class="disc-num" style="position:absolute;top:-1rem;left:.5rem;z-index:0;">05</div>
+    <div style="width:100%;display:flex;align-items:center;padding:5rem 1.5rem;position:relative;z-index:2;" class="disc-text">
+      <div style="max-width:38rem;">
+        <div style="font-family:'Geist',sans-serif;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.25em;color:#8B0000;margin-bottom:1.25rem;">Gear Shop</div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;color:#fff;text-transform:uppercase;line-height:1.15;letter-spacing:-.01em;font-size:clamp(1.4rem,2.8vw,2rem);margin-bottom:1.5rem;">
+          Skip the Wait — Martial Arts Gear Available Right Here in Red Deer
+        </h3>
+        <p style="font-family:'Geist',sans-serif;font-size:.925rem;line-height:1.72;color:rgba(196,199,199,.85);margin-bottom:2rem;">
+          Anyone training combat sports in a smaller Alberta city knows the drill — you need shin guards, you wait two weeks for an order from Calgary and borrow gear in the meantime. Our on-site shop has the essentials stocked and ready the same day you need them. No shipping wait, no two-hour round trip. Come in during class hours and we'll get you sorted.
+        </p>
+        <a href="tel:4033437900" class="btn-red" style="display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 1.75rem;font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;text-decoration:none;"
+           onmouseover="this.querySelector('span').style.transform='translateX(4px)'"
+           onmouseout="this.querySelector('span').style.transform='translateX(0)'">
+          Call to Inquire <span class="material-symbols-outlined" style="font-size:15px;transition:transform .25s ease;">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+    <div style="width:100%;position:relative;height:22rem;overflow:hidden;" class="disc-img">
+      <img src="https://lh3.googleusercontent.com/aida/AP1WRLunrvvC63dcJhKzF-jPIwdbUrIyYmhYDLhi6uLx9_xuG9rigdKw6sp3-tjUmH97y4xdd6HVaqrkEEQEzrgaHkQaO9caEFtI_Sq-mpbGgONLaQJExj1euFfnWJpXgEf27h2850aTja-lYJbjuHfSDKcvcHLUVF7XJa9xhYC6zPttGtJwZParmhEtiER23_15btYcwVFrSPfPSr8V8NL_483FGxe6LFq_BM5efM7KAz2FX0WDYYL-5kl0CvA"
+           alt="Martial Arts Gear Red Deer"
+           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.1);transition:filter .7s ease, transform .7s ease;"/>
+    </div>
+  </article>
+</section>
+
+<!-- ═══════════════════════════════════════════ ABOUT ═══════════════════════════════════════════ -->
+<section id="about" style="position:relative;padding:7rem 1.5rem;background:#12131a;overflow:hidden;">
+  <div style="position:absolute;inset:0;z-index:0;">
+    <img src="https://lh3.googleusercontent.com/aida/AP1WRLuJxYwGgMPKl6aj-Mg_0CjP_lpqA7gt5zJ6pXMqwdXd3siekbCbJiL0Te3YE-3BcyV880hD4ZZWkHbXX4eE7OyGbgzpzC1_023EKpk0Trg5W7HXB2e9_s0Z2e4jy-9EPx204nzxSden71YMA52zQAK2oYaaJyF6x-goGY7OXciVtkbDY9KM-8__vrLSNQ3NVxmHPjjD3Trp3e5Mc5kpG8YYTkQYytwoux3l9hDqW8I3MdoEG6bCC5qKiCNG"
+         alt="" style="width:100%;height:100%;object-fit:cover;opacity:.08;filter:grayscale(100%);"/>
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,#12131a 0%,rgba(18,19,26,.85) 60%,#12131a 100%);"></div>
+  </div>
+  <div style="position:relative;z-index:2;max-width:48rem;margin:0 auto;" class="reveal">
+    <div class="accent-line" style="margin-bottom:2rem;"></div>
+    <h2 style="font-family:'Sora',sans-serif;font-weight:800;color:#fff;text-transform:uppercase;line-height:1.08;letter-spacing:-.02em;font-size:clamp(2rem,4.5vw,3.5rem);margin-bottom:3rem;">
+      Red Deer's Martial Arts School —<br/>Over 20 Years on the Mat
+    </h2>
+    <div style="display:flex;flex-direction:column;gap:1.75rem;font-family:'Geist',sans-serif;font-size:1.05rem;line-height:1.72;color:rgba(196,199,199,.85);">
+      <p>Red Deer has changed a lot in the last two decades. New neighbourhoods have gone up on the south end, families have spread out into Timberlands and Sunnybrook, and the city's fitness culture has grown right alongside it. Through all of that, we've been on the mat — training Red Deer athletes, complete beginners, and everyone in between.</p>
+      <p>We've worked with kids from Oriole Park throwing their first punch, adults from Riverside Meadows trying jiu-jitsu for the first time, and competitive fighters who've gone on to represent this city at a provincial and national level. Red Deer has always had a strong sports identity — the Rebels have packed the Peavey Mart Centre for years, the Alberta Sports Hall of Fame calls this city home — and the martial arts community here is no different.</p>
+      <p>Central Alberta winters are long. They push people indoors from October through April and it's easy to lose whatever momentum you built up in the fall. The people who come out the other side in shape are the ones with a real training environment around them — a good coach, a structured schedule, and people on the mat who push them. When it's dark at four and minus twenty outside, that matters.</p>
+      <p style="padding-top:1.75rem;border-top:1px solid rgba(68,71,72,.25);font-family:'Sora',sans-serif;font-weight:700;color:#fff;font-size:1.1rem;line-height:1.5;">
+        We've been that place for this city for over twenty years. If you're looking for a martial arts school in Red Deer that's actually rooted here — give us a call at <a href="tel:4033437900" style="color:#8B0000;transition:color .2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='#8B0000'">(403) 343-7900</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ PROCESS ═══════════════════════════════════════════ -->
+<section id="process" style="background:#0d0e15;padding:6rem 1.5rem;border-top:1px solid rgba(68,71,72,.15);">
+  <div style="max-width:1440px;margin:0 auto;">
+    <div class="reveal" style="text-align:center;margin-bottom:4rem;">
+      <div class="accent-line" style="margin:0 auto 1.75rem;"></div>
+      <h2 style="font-family:'Sora',sans-serif;font-weight:800;color:#fff;text-transform:uppercase;line-height:1.08;letter-spacing:-.02em;font-size:clamp(2rem,4.5vw,3.2rem);">
+        What Happens When You<br/>Reach Out<span style="color:#8B0000;">?</span>
+      </h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr;gap:1.25rem;" id="steps-grid">
+
+      <div class="step-card reveal d1" style="position:relative;background:#1e1f26;padding:2.5rem;border:1px solid rgba(68,71,72,.2);overflow:hidden;">
+        <span style="position:absolute;bottom:-1.5rem;right:-.75rem;font-family:'Sora',sans-serif;font-weight:800;font-size:8rem;line-height:1;color:rgba(255,255,255,.03);user-select:none;pointer-events:none;">1</span>
+        <div style="position:relative;z-index:2;">
+          <div style="width:2.5rem;height:2.5rem;background:rgba(139,0,0,.1);border:1px solid rgba(139,0,0,.3);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;">
+            <span style="font-family:'Sora',sans-serif;font-weight:700;color:#8B0000;font-size:.9rem;">01</span>
+          </div>
+          <h3 style="font-family:'Sora',sans-serif;font-weight:600;color:#fff;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;margin-bottom:.875rem;">You Call, Text, or Fill Out the Form</h3>
+          <p style="font-family:'Geist',sans-serif;font-size:.875rem;line-height:1.7;color:rgba(196,199,199,.8);">We'll ask a few quick questions about what you're looking to get out of training. No sales pitch, no pressure — just figuring out which program is the right fit for where you're at.</p>
+        </div>
+      </div>
+
+      <div class="step-card reveal d2" style="position:relative;background:#1e1f26;padding:2.5rem;border:1px solid rgba(68,71,72,.2);overflow:hidden;">
+        <span style="position:absolute;bottom:-1.5rem;right:-.75rem;font-family:'Sora',sans-serif;font-weight:800;font-size:8rem;line-height:1;color:rgba(255,255,255,.03);user-select:none;pointer-events:none;">2</span>
+        <div style="position:relative;z-index:2;">
+          <div style="width:2.5rem;height:2.5rem;background:rgba(139,0,0,.1);border:1px solid rgba(139,0,0,.3);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;">
+            <span style="font-family:'Sora',sans-serif;font-weight:700;color:#8B0000;font-size:.9rem;">02</span>
+          </div>
+          <h3 style="font-family:'Sora',sans-serif;font-weight:600;color:#fff;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;margin-bottom:.875rem;">We Book Your Free Trial Class</h3>
+          <p style="font-family:'Geist',sans-serif;font-size:.875rem;line-height:1.7;color:rgba(196,199,199,.8);">You get a free trial matched to your goals and level. Whether kickboxing, jiu-jitsu, MMA, or a one-on-one session — you'll walk in knowing exactly what to expect and who you're training with.</p>
+        </div>
+      </div>
+
+      <div class="step-card reveal d3" style="position:relative;background:#1e1f26;padding:2.5rem;border:1px solid rgba(68,71,72,.2);overflow:hidden;">
+        <span style="position:absolute;bottom:-1.5rem;right:-.75rem;font-family:'Sora',sans-serif;font-weight:800;font-size:8rem;line-height:1;color:rgba(255,255,255,.03);user-select:none;pointer-events:none;">3</span>
+        <div style="position:relative;z-index:2;">
+          <div style="width:2.5rem;height:2.5rem;background:rgba(139,0,0,.1);border:1px solid rgba(139,0,0,.3);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;">
+            <span style="font-family:'Sora',sans-serif;font-weight:700;color:#8B0000;font-size:.9rem;">03</span>
+          </div>
+          <h3 style="font-family:'Sora',sans-serif;font-weight:600;color:#fff;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;margin-bottom:.875rem;">You Show Up and Get on the Mat</h3>
+          <p style="font-family:'Geist',sans-serif;font-size:.875rem;line-height:1.7;color:rgba(196,199,199,.8);">Come in, meet the coaches, and train. You don't need to be in shape. You don't need any experience. Just show up in something you can move in — our coaches will handle the rest from there.</p>
+        </div>
+      </div>
+
+      <div class="step-card reveal d4" style="position:relative;background:#1e1f26;padding:2.5rem;border:1px solid rgba(68,71,72,.2);overflow:hidden;">
+        <span style="position:absolute;bottom:-1.5rem;right:-.75rem;font-family:'Sora',sans-serif;font-weight:800;font-size:8rem;line-height:1;color:rgba(255,255,255,.03);user-select:none;pointer-events:none;">4</span>
+        <div style="position:relative;z-index:2;">
+          <div style="width:2.5rem;height:2.5rem;background:rgba(139,0,0,.1);border:1px solid rgba(139,0,0,.3);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;">
+            <span style="font-family:'Sora',sans-serif;font-weight:700;color:#8B0000;font-size:.9rem;">04</span>
+          </div>
+          <h3 style="font-family:'Sora',sans-serif;font-weight:600;color:#fff;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;margin-bottom:.875rem;">You Pick Your Program and Start Making Progress</h3>
+          <p style="font-family:'Geist',sans-serif;font-size:.875rem;line-height:1.7;color:rgba(196,199,199,.8);">After your trial you'll know if it's a fit. If it is, we'll get you set up with the right schedule and membership. No pushy contracts. Just the start of a routine that actually sticks.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ REVIEWS ═══════════════════════════════════════════ -->
+<section id="reviews" style="background:#12131a;padding:6rem 1.5rem;border-top:1px solid rgba(68,71,72,.15);">
+  <div style="max-width:1440px;margin:0 auto;">
+
+    <div class="reveal" style="text-align:center;margin-bottom:4rem;">
+      <div class="accent-line" style="margin:0 auto 1.75rem;"></div>
+      <h2 style="font-family:'Sora',sans-serif;font-weight:800;color:#fff;text-transform:uppercase;line-height:1.08;letter-spacing:-.02em;font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:1.25rem;">
+        What Red Deer Is Saying<br/>About Training Here
+      </h2>
+      <p style="font-family:'Geist',sans-serif;font-size:1rem;line-height:1.65;color:rgba(196,199,199,.75);max-width:42ch;margin:0 auto;">
+        Real people from the community — some who walked in nervous, some who came in competitive, all of them with something to say.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr;gap:1.25rem;" id="reviews-grid">
+
+      <div class="review-card reveal d1" style="background:#1a1b22;padding:2rem;border:1px solid rgba(68,71,72,.2);overflow:hidden;transition:border-color .3s ease;">
+        <div style="display:flex;gap:3px;color:#8B0000;margin-bottom:1.25rem;">
+          <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+        </div>
+        <p style="font-family:'Geist',sans-serif;font-size:.925rem;line-height:1.7;color:#fff;font-style:italic;margin-bottom:1.5rem;">"Best gym in Red Deer. The coaches actually care about your progress. I've been training here for two years and I've never felt more focused or capable."</p>
+        <div style="display:flex;align-items:center;gap:.75rem;padding-top:1.25rem;border-top:1px solid rgba(68,71,72,.2);">
+          <div style="width:2.5rem;height:2.5rem;background:#8B0000;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;color:#fff;font-size:.875rem;flex-shrink:0;">J</div>
+          <div>
+            <div style="font-family:'Geist',sans-serif;font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:#e3e1ec;">Jason M.</div>
+            <div style="font-family:'Geist',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(196,199,199,.5);margin-top:2px;">Red Deer, AB</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal d2" style="background:#1a1b22;padding:2rem;border:1px solid rgba(68,71,72,.2);overflow:hidden;transition:border-color .3s ease;">
+        <div style="display:flex;gap:3px;color:#8B0000;margin-bottom:1.25rem;">
+          <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+        </div>
+        <p style="font-family:'Geist',sans-serif;font-size:.925rem;line-height:1.7;color:#fff;font-style:italic;margin-bottom:1.5rem;">"Started as a complete beginner. The community here is so welcoming and supportive. Six months in and I can't imagine stopping — the structure keeps you honest."</p>
+        <div style="display:flex;align-items:center;gap:.75rem;padding-top:1.25rem;border-top:1px solid rgba(68,71,72,.2);">
+          <div style="width:2.5rem;height:2.5rem;background:#8B0000;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;color:#fff;font-size:.875rem;flex-shrink:0;">S</div>
+          <div>
+            <div style="font-family:'Geist',sans-serif;font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:#e3e1ec;">Sarah L.</div>
+            <div style="font-family:'Geist',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(196,199,199,.5);margin-top:2px;">Red Deer, AB</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal d3" style="background:#1a1b22;padding:2rem;border:1px solid rgba(68,71,72,.2);overflow:hidden;transition:border-color .3s ease;">
+        <div style="display:flex;gap:3px;color:#8B0000;margin-bottom:1.25rem;">
+          <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+        </div>
+        <p style="font-family:'Geist',sans-serif;font-size:.925rem;line-height:1.7;color:#fff;font-style:italic;margin-bottom:1.5rem;">"Real training. No fluff. If you want results, this is the place to be. The instruction level here is the best I've encountered anywhere in Alberta."</p>
+        <div style="display:flex;align-items:center;gap:.75rem;padding-top:1.25rem;border-top:1px solid rgba(68,71,72,.2);">
+          <div style="width:2.5rem;height:2.5rem;background:#8B0000;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;color:#fff;font-size:.875rem;flex-shrink:0;">M</div>
+          <div>
+            <div style="font-family:'Geist',sans-serif;font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:#e3e1ec;">Mike R.</div>
+            <div style="font-family:'Geist',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(196,199,199,.5);margin-top:2px;">Blackfalds, AB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem;text-align:center;">
+      <p style="font-family:'Geist',sans-serif;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:rgba(196,199,199,.35);">5.0 stars · 150+ verified Google Reviews · Red Deer's highest-rated martial arts school</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ LOCATION ═══════════════════════════════════════════ -->
+<section id="location" style="background:#0d0e15;padding:6rem 1.5rem;border-top:1px solid rgba(68,71,72,.15);">
+  <div style="max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:3rem;align-items:center;" id="location-grid">
+
+    <!-- Text -->
+    <div class="reveal fl">
+      <div class="accent-line" style="margin-bottom:2rem;"></div>
+      <h2 style="font-family:'Sora',sans-serif;font-weight:800;color:#fff;text-transform:uppercase;line-height:1.08;letter-spacing:-.02em;font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:2rem;">
+        Red Deer Martial Arts School —<br/><span style="color:#8B0000;">Centrally Located</span><br/>on Riverside Drive
+      </h2>
+      <p style="font-family:'Geist',sans-serif;font-size:1rem;line-height:1.7;color:rgba(196,199,199,.85);margin-bottom:2.5rem;">
+        We draw members from right across Red Deer — Sunnybrook, Oriole Park, Timberlands, Vanier, Clearview, the Pines, West Park, and downtown. We also see people making the drive in regularly from Blackfalds, Lacombe, and Sylvan Lake. Sitting right on Riverside Drive along the river valley, we're an easy trip from most parts of the city.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:.75rem;">
+        <div style="display:flex;align-items:flex-start;gap:1rem;padding:1rem;border:1px solid rgba(68,71,72,.25);transition:border-color .25s ease;" onmouseover="this.style.borderColor='rgba(139,0,0,.35)'" onmouseout="this.style.borderColor='rgba(68,71,72,.25)'">
+          <span class="material-symbols-outlined" style="color:#8B0000;margin-top:2px;flex-shrink:0;">location_on</span>
+          <div>
+            <div style="font-family:'Geist',sans-serif;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:#fff;margin-bottom:.25rem;">Address</div>
+            <div style="font-family:'Geist',sans-serif;font-size:.875rem;color:rgba(196,199,199,.75);">4768 Riverside Dr Unit 2, Red Deer, AB T4P 2N7</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:1rem;padding:1rem;border:1px solid rgba(68,71,72,.25);transition:border-color .25s ease;" onmouseover="this.style.borderColor='rgba(139,0,0,.35)'" onmouseout="this.style.borderColor='rgba(68,71,72,.25)'">
+          <span class="material-symbols-outlined" style="color:#8B0000;margin-top:2px;flex-shrink:0;">phone</span>
+          <div>
+            <div style="font-family:'Geist',sans-serif;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:#fff;margin-bottom:.25rem;">Phone</div>
+            <a href="tel:4033437900" style="font-family:'Geist',sans-serif;font-size:.875rem;color:rgba(196,199,199,.75);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(196,199,199,.75)'">(403) 343-7900</a>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:1rem;padding:1rem;border:1px solid rgba(68,71,72,.25);transition:border-color .25s ease;" onmouseover="this.style.borderColor='rgba(139,0,0,.35)'" onmouseout="this.style.borderColor='rgba(68,71,72,.25)'">
+          <span class="material-symbols-outlined" style="color:#8B0000;margin-top:2px;flex-shrink:0;">mail</span>
+          <div>
+            <div style="font-family:'Geist',sans-serif;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:#fff;margin-bottom:.25rem;">Email</div>
+            <a href="mailto:kensei_mma@yahoo.ca" style="font-family:'Geist',sans-serif;font-size:.875rem;color:rgba(196,199,199,.75);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(196,199,199,.75)'">kensei_mma@yahoo.ca</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map card -->
+    <div class="reveal fr">
+      <div style="position:relative;height:26rem;background:#1e1f26;border:1px solid rgba(68,71,72,.25);overflow:hidden;">
+        <div style="position:absolute;inset:0;opacity:.28;filter:grayscale(100%) contrast(1.2);">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-C-pnwt_9qE_B4EjQecGJ1RpRQNhTzSUAvqTisdC6psilNOUGCtARpEn8PpXo9K8-rYXmWCF95gHvEDidRqCJxhuBxI1hyGMwV8ZhPGA7jmeZWWqg2XBs1R01E2T4Ck2f_rF9Z620mKGAU0UvTLADNPoi525No-0YpAXA8iIi_ZccDJQ1Qqyplk5ULSjcQUpwvh60oVRdyQyQHWG4NhVFQgsSvUgZFSGisTD6SnZdTFafdAw5k_t7GzeD8_y-H4FnlTcOTRxHJ92d"
+               alt="" style="width:100%;height:100%;object-fit:cover;"/>
+        </div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,#1e1f26 0%,transparent 50%);pointer-events:none;"></div>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;">
+          <div class="map-pin" style="width:3.5rem;height:3.5rem;background:#8B0000;display:flex;align-items:center;justify-content:center;">
+            <span class="material-symbols-outlined" style="color:#fff;font-size:26px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">location_on</span>
+          </div>
+          <div style="background:rgba(18,19,26,.95);padding:.875rem 1.5rem;border:1px solid rgba(68,71,72,.4);text-align:center;">
+            <div style="font-family:'Geist',sans-serif;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.18em;color:#fff;">Kensei Martial Arts &amp; Fitness</div>
+            <div style="font-family:'Geist',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(196,199,199,.55);margin-top:.35rem;">4768 Riverside Dr · Red Deer, AB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ CTA BANNER ═══════════════════════════════════════════ -->
+<section style="background:#8B0000;padding:5rem 1.5rem;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;opacity:.06;background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:18px 18px;pointer-events:none;"></div>
+  <div style="position:relative;max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem;" class="reveal">
+    <div>
+      <h2 style="font-family:'Sora',sans-serif;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:-.02em;line-height:1.1;font-size:clamp(1.75rem,3.5vw,2.75rem);margin-bottom:.625rem;">Your First Week is Free</h2>
+      <p style="font-family:'Geist',sans-serif;font-size:.95rem;color:rgba(255,255,255,.8);">No commitment. No gear needed. Just show up.</p>
+    </div>
+    <a href="tel:4033437900" style="display:inline-flex;align-items:center;gap:.75rem;padding:1.25rem 2.5rem;background:#fff;color:#8B0000;font-family:'Sora',sans-serif;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.18em;text-decoration:none;white-space:nowrap;transition:background .2s ease, transform .15s ease;flex-shrink:0;"
+       onmouseover="this.style.background='#f3f3f3'"
+       onmouseout="this.style.background='#fff'"
+       onmousedown="this.style.transform='scale(.97)'"
+       onmouseup="this.style.transform='scale(1)'">
+      <span class="material-symbols-outlined" style="font-size:18px;color:#8B0000;">phone</span>
+      Call (403) 343-7900
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ FOOTER ═══════════════════════════════════════════ -->
+<footer style="background:#0d0e15;border-top:1px solid rgba(68,71,72,.2);padding:5rem 1.5rem 2.5rem;">
+  <div style="max-width:1440px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:1fr;gap:3rem;margin-bottom:3.5rem;" id="footer-grid">
+
+      <!-- Brand -->
+      <div>
+        <img src="screen.png" alt="Kensei Martial Arts" style="height:3rem;width:auto;filter:brightness(0) invert(1);opacity:.85;margin-bottom:1.5rem;"/>
+        <p style="font-family:'Geist',sans-serif;font-size:.875rem;line-height:1.7;color:rgba(196,199,199,.6);max-width:30ch;margin-bottom:1.5rem;">
+          Red Deer's premier martial arts school. Kickboxing, jiu-jitsu, MMA, personal training and nutrition coaching — all under one roof, all levels welcome.
+        </p>
+        <div style="display:flex;align-items:center;gap:.375rem;">
+          <span class="material-symbols-outlined" style="font-size:16px;color:#8B0000;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20;">star</span>
+          <span style="font-family:'Geist',sans-serif;font-weight:600;font-size:.875rem;color:#fff;">5.0</span>
+          <span style="font-family:'Geist',sans-serif;font-size:.875rem;color:rgba(196,199,199,.5);margin-left:.25rem;">· 150+ Google Reviews</span>
+        </div>
+      </div>
+
+      <!-- Programs -->
+      <div>
+        <h3 style="font-family:'Geist',sans-serif;font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.2em;color:#fff;margin-bottom:1.5rem;">Programs</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.875rem;">
+          <li><a href="#programs" style="font-family:'Geist',sans-serif;font-size:.875rem;color:rgba(196,199,199,.6);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#8B0000'" onmouseout="this.style.color='rgba(196,199,199,.6)'">Personal Training</a></li>
+          <li><a href="#programs" style="font-family:'Geist',sans-serif;font-size:.875rem;color:rgba(196,199,199,.6);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#8B0000'" onmouseout="this.style.color='rgba(196,199,199,.6)'">Kickboxing</a></li>
+          <li><a href="#programs" style="font-family:'Geist',sans-serif;font-size:.875rem;color:rgba(196,199,199,.6);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#8B0000'" onmouseout="this.style.color='rgba(196,199,199,.6)'">Jiu-Jitsu / BJJ</a></li>
+          <li><a href="#programs" style="font-family:'Geist',sans-serif;font-size:.875rem;color:rgba(196,199,199,.6);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#8B0000'" onmouseout="this.style.color='rgba(196,199,199,.6)'">Nutrition Coaching</a></li>
+          <li><a href="#programs" style="font-family:'Geist',sans-serif;font-size:.875rem;color:rgba(196,199,199,.6);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#8B0000'" onmouseout="this.style.color='rgba(196,199,199,.6)'">Gear Shop</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h3 style="font-family:'Geist',sans-serif;font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.2em;color:#fff;margin-bottom:1.5rem;">Contact</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:1rem;">
+          <li>
+            <a href="tel:4033437900" style="display:flex;align-items:flex-start;gap:.625rem;text-decoration:none;" onmouseover="this.querySelector('span.lbl').style.color='#fff'" onmouseout="this.querySelector('span.lbl').style.color='rgba(196,199,199,.6)'">
+              <span class="material-symbols-outlined" style="color:#8B0000;font-size:16px;flex-shrink:0;margin-top:1px;">phone</span>
+              <span class="lbl" style="font-family:'Geist',sans-serif;font-size:.875rem;color:rgba(196,199,199,.6);transition:color .2s;">(403) 343-7900</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:kensei_mma@yahoo.ca" style="display:flex;align-items:flex-start;gap:.625rem;text-decoration:none;" onmouseover="this.querySelector('span.lbl').style.color='#fff'" onmouseout="this.querySelector('span.lbl').style.color='rgba(196,199,199,.6)'">
+              <span class="material-symbols-outlined" style="color:#8B0000;font-size:16px;flex-shrink:0;margin-top:1px;">mail</span>
+              <span class="lbl" style="font-family:'Geist',sans-serif;font-size:.875rem;color:rgba(196,199,199,.6);transition:color .2s;">kensei_mma@yahoo.ca</span>
+            </a>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:.625rem;">
+            <span class="material-symbols-outlined" style="color:#8B0000;font-size:16px;flex-shrink:0;margin-top:1px;">location_on</span>
+            <span style="font-family:'Geist',sans-serif;font-size:.875rem;color:rgba(196,199,199,.6);line-height:1.6;">4768 Riverside Dr Unit 2<br/>Red Deer, AB T4P 2N7</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="padding-top:2rem;border-top:1px solid rgba(68,71,72,.15);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+      <p style="font-family:'Geist',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;color:rgba(196,199,199,.3);">© 2024 Kensei Martial Arts &amp; Fitness. All rights reserved.</p>
+      <p style="font-family:'Geist',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;color:rgba(196,199,199,.3);font-style:italic;">Forging Champions Daily · Red Deer, Alberta</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════ SCRIPTS ═══════════════════════════════════════════ -->
+<script>
+  // ── Mobile menu ──
+  function openMenu() {
+    document.getElementById('mob-menu').classList.add('open');
+    document.getElementById('mob-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    document.getElementById('mob-menu').classList.remove('open');
+    document.getElementById('mob-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── Responsive layout ──
+  function applyResponsive() {
+    const w = window.innerWidth;
+
+    // Nav: show desktop links + CTA at xl (1280px+)
+    const desktopLinks = document.getElementById('desktop-links');
+    const navCta = document.getElementById('nav-cta');
+    const mobToggle = document.getElementById('mob-toggle');
+    if (w >= 1280) {
+      desktopLinks.style.display = 'flex';
+      navCta.style.display = 'flex';
+      mobToggle.style.display = 'none';
+    } else {
+      desktopLinks.style.display = 'none';
+      navCta.style.display = 'none';
+      mobToggle.style.display = 'flex';
+    }
+
+    // Stats: 4-col at md (768px+)
+    const statsGrid = document.getElementById('stats-grid');
+    if (statsGrid) {
+      statsGrid.style.gridTemplateColumns = w >= 768 ? 'repeat(4,1fr)' : 'repeat(2,1fr)';
+    }
+
+    // Steps: 2-col at md
+    const stepsGrid = document.getElementById('steps-grid');
+    if (stepsGrid) {
+      stepsGrid.style.gridTemplateColumns = w >= 768 ? 'repeat(2,1fr)' : '1fr';
+    }
+
+    // Reviews: 3-col at md
+    const reviewsGrid = document.getElementById('reviews-grid');
+    if (reviewsGrid) {
+      reviewsGrid.style.gridTemplateColumns = w >= 768 ? 'repeat(3,1fr)' : '1fr';
+    }
+
+    // Location: 2-col at lg
+    const locGrid = document.getElementById('location-grid');
+    if (locGrid) {
+      locGrid.style.gridTemplateColumns = w >= 1024 ? 'repeat(2,1fr)' : '1fr';
+    }
+
+    // Footer: 4-col at lg
+    const footerGrid = document.getElementById('footer-grid');
+    if (footerGrid) {
+      if (w >= 1024) footerGrid.style.gridTemplateColumns = '2fr 1fr 1fr';
+      else if (w >= 640) footerGrid.style.gridTemplateColumns = 'repeat(2,1fr)';
+      else footerGrid.style.gridTemplateColumns = '1fr';
+    }
+
+    // Hero: side-by-side at md
+    const heroLeft = document.getElementById('hero-left');
+    const heroRight = document.getElementById('hero-right');
+    if (w >= 768) {
+      heroLeft.style.width = '50%';
+      heroRight.style.width = '50%';
+      heroRight.style.height = 'auto';
+      heroRight.style.minHeight = '100%';
+    } else {
+      heroLeft.style.width = '100%';
+      heroRight.style.width = '100%';
+      heroRight.style.height = '50vh';
+    }
+
+    // Discipline articles: side-by-side at md
+    document.querySelectorAll('.disc-article').forEach(art => {
+      const text = art.querySelector('.disc-text');
+      const img  = art.querySelector('.disc-img');
+      if (w >= 768) {
+        art.style.flexWrap = 'nowrap';
+        text.style.width = '50%';
+        text.style.padding = '5rem 4rem';
+        img.style.width = '50%';
+        img.style.height = 'auto';
+        img.style.minHeight = '560px';
+        // reverse disciplines alternate
+        if (art.classList.contains('disc-reverse')) {
+          art.style.flexDirection = 'row-reverse';
+        } else {
+          art.style.flexDirection = 'row';
+        }
+      } else {
+        art.style.flexWrap = 'wrap';
+        art.style.flexDirection = '';
+        text.style.width = '100%';
+        text.style.padding = '4rem 1.5rem';
+        img.style.width = '100%';
+        img.style.height = '22rem';
+        img.style.minHeight = '';
+      }
+    });
+
+    // Lg-show elements
+    document.querySelectorAll('.lg-show').forEach(el => {
+      el.style.display = w >= 1024 ? 'inline' : 'none';
+    });
+  }
+
+  applyResponsive();
+  window.addEventListener('resize', applyResponsive);
+
+  // ── Nav scroll shadow ──
+  const mainNav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    mainNav.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  // ── Discipline image hover: desaturate ↔ color ──
+  document.querySelectorAll('.disc-article').forEach(art => {
+    const img = art.querySelector('.disc-img img');
+    if (!img) return;
+    art.addEventListener('mouseenter', () => {
+      img.style.filter = 'grayscale(0%) contrast(1.05)';
+      img.style.transform = 'scale(1.04)';
+    });
+    art.addEventListener('mouseleave', () => {
+      img.style.filter = 'grayscale(100%) contrast(1.1)';
+      img.style.transform = 'scale(1)';
+    });
+  });
+
+  // ── Intersection Observer: scroll reveals ──
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  // ── Intersection Observer: accent lines ──
+  const accentObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        accentObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+
+  document.querySelectorAll('.accent-line').forEach(el => accentObs.observe(el));
+
+  // ── Counter animation ──
+  function runCounter(el) {
+    const target = parseInt(el.dataset.count, 10);
+    const suffix = el.dataset.suffix || '';
+    const dur = 1500;
+    const start = performance.now();
+    (function tick(now) {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(eased * target) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.target.dataset.count) {
+        runCounter(e.target);
+        counterObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+
+  // ── Step card border hover ──
+  document.querySelectorAll('.step-card').forEach(card => {
+    card.addEventListener('mouseenter', () => card.style.borderColor = 'rgba(139,0,0,.35)');
+    card.addEventListener('mouseleave', () => card.style.borderColor = 'rgba(68,71,72,.2)');
+  });
+
+  // ── Review card border hover ──
+  document.querySelectorAll('.review-card').forEach(card => {
+    card.addEventListener('mouseenter', () => card.style.borderColor = 'rgba(139,0,0,.4)');
+    card.addEventListener('mouseleave', () => card.style.borderColor = 'rgba(68,71,72,.2)');
+  });
+</script>
+</body>
+</html>
