@@ -98,7 +98,7 @@
 
     /* ── Nav ── */
     #main-nav { transition: background .3s ease, box-shadow .3s ease; }
-    #main-nav.scrolled { background:#0d0e15; box-shadow:0 2px 40px rgba(0,0,0,.7); }
+    #main-nav.scrolled { background:#fff; box-shadow:0 2px 24px rgba(0,0,0,.12); }
 
     .nav-link { position:relative; padding-bottom:4px; }
     .nav-link::after {
@@ -108,7 +108,7 @@
     }
     .nav-link:hover::after,
     .nav-link.active::after { width:100%; }
-    .nav-link.active { color:#fff; }
+    .nav-link.active { color:#000; }
 
     /* ── Buttons ── */
     .btn-red {
@@ -217,48 +217,48 @@
 <header style="width:100%;position:relative;z-index:40;">
 
   <!-- Top info bar -->
-  <div style="background:#0d0e15;border-bottom:1px solid rgba(68,71,72,.2);">
+  <div style="background:#ffffff;border-bottom:1px solid rgba(0,0,0,.1);">
     <div style="max-width:1440px;margin:0 auto;padding:.625rem 1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem 2.5rem;">
         <a href="tel:4033437900" style="display:flex;align-items:center;gap:.5rem;text-decoration:none;transition:opacity .2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
           <span class="material-symbols-outlined" style="color:#8B0000;font-size:15px;">phone</span>
-          <span style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#c4c7c7;">(403) 343-7900</span>
+          <span style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#1c1b1b;">(403) 343-7900</span>
         </a>
         <a href="mailto:kensei_mma@yahoo.ca" style="display:flex;align-items:center;gap:.5rem;text-decoration:none;transition:opacity .2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">
           <span class="material-symbols-outlined" style="color:#8B0000;font-size:15px;">mail</span>
-          <span style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#c4c7c7;">kensei_mma@yahoo.ca</span>
+          <span style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#1c1b1b;">kensei_mma@yahoo.ca</span>
         </a>
         <div style="display:flex;align-items:center;gap:.5rem;">
           <span class="material-symbols-outlined" style="color:#8B0000;font-size:15px;">location_on</span>
-          <span style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#c4c7c7;">4768 Riverside Dr Unit 2, Red Deer, AB</span>
+          <span style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#1c1b1b;">4768 Riverside Dr Unit 2, Red Deer, AB</span>
         </div>
       </div>
-      <span style="font-family:'Geist',sans-serif;font-size:.65rem;text-transform:uppercase;letter-spacing:.25em;color:rgba(196,199,199,.35);font-style:italic;display:none;" class="lg-show">Forging Champions Daily</span>
+      <span style="font-family:'Geist',sans-serif;font-size:.65rem;text-transform:uppercase;letter-spacing:.25em;color:rgba(0,0,0,.35);font-style:italic;display:none;" class="lg-show">Forging Champions Daily</span>
     </div>
   </div>
 
   <!-- Main nav -->
-  <nav id="main-nav" style="background:#12131a;border-bottom:1px solid rgba(68,71,72,.2);position:sticky;top:0;z-index:40;">
+  <nav id="main-nav" style="background:#ffffff;border-bottom:1px solid rgba(0,0,0,.1);position:sticky;top:0;z-index:40;">
     <div style="max-width:1440px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:5rem;">
 
       <a href="#" style="display:flex;align-items:center;height:100%;padding:.5rem 0;flex-shrink:0;">
         <img src="logo.png" alt="Kensei Martial Arts &amp; Fitness"
-             style="height:3.5rem;width:auto;opacity:.95;object-fit:contain;transition:opacity .25s ease, transform .25s ease;"
-             onmouseover="this.style.opacity='.7';this.style.transform='scale(1.04)'"
-             onmouseout="this.style.opacity='.92';this.style.transform='scale(1)'"/>
+             style="height:3.5rem;width:auto;object-fit:contain;transition:opacity .25s ease, transform .25s ease;"
+             onmouseover="this.style.opacity='.75';this.style.transform='scale(1.04)'"
+             onmouseout="this.style.opacity='1';this.style.transform='scale(1)'"/>
       </a>
 
       <ul style="display:none;align-items:center;gap:2.5rem;list-style:none;" id="desktop-links">
-        <li><a href="#"         class="nav-link active" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#fff;text-decoration:none;transition:color .2s ease;">Home</a></li>
-        <li><a href="#about"    class="nav-link" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#c4c7c7;text-decoration:none;transition:color .2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c7c7'">About</a></li>
-        <li><a href="#programs" class="nav-link" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#c4c7c7;text-decoration:none;transition:color .2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c7c7'">Programs</a></li>
-        <li><a href="#process"  class="nav-link" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#c4c7c7;text-decoration:none;transition:color .2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c7c7'">Get Started</a></li>
-        <li><a href="#reviews"  class="nav-link" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#c4c7c7;text-decoration:none;transition:color .2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c7c7'">Reviews</a></li>
-        <li><a href="#location" class="nav-link" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#c4c7c7;text-decoration:none;transition:color .2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#c4c7c7'">Location</a></li>
+        <li><a href="#"         class="nav-link active" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#000;text-decoration:none;transition:color .2s ease;">Home</a></li>
+        <li><a href="#about"    class="nav-link" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#1c1b1b;text-decoration:none;transition:color .2s ease;" onmouseover="this.style.color='#8B0000'" onmouseout="this.style.color='#1c1b1b'">About</a></li>
+        <li><a href="#programs" class="nav-link" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#1c1b1b;text-decoration:none;transition:color .2s ease;" onmouseover="this.style.color='#8B0000'" onmouseout="this.style.color='#1c1b1b'">Programs</a></li>
+        <li><a href="#process"  class="nav-link" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#1c1b1b;text-decoration:none;transition:color .2s ease;" onmouseover="this.style.color='#8B0000'" onmouseout="this.style.color='#1c1b1b'">Get Started</a></li>
+        <li><a href="#reviews"  class="nav-link" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#1c1b1b;text-decoration:none;transition:color .2s ease;" onmouseover="this.style.color='#8B0000'" onmouseout="this.style.color='#1c1b1b'">Reviews</a></li>
+        <li><a href="#location" class="nav-link" style="font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#1c1b1b;text-decoration:none;transition:color .2s ease;" onmouseover="this.style.color='#8B0000'" onmouseout="this.style.color='#1c1b1b'">Location</a></li>
       </ul>
 
       <div style="display:flex;align-items:center;gap:1rem;">
-        <button id="mob-toggle" onclick="openMenu()" style="background:none;border:none;cursor:pointer;color:#c4c7c7;display:flex;align-items:center;transition:color .2s;" onmouseover="this.style.color='#8B0000'" onmouseout="this.style.color='#c4c7c7'">
+        <button id="mob-toggle" onclick="openMenu()" style="background:none;border:none;cursor:pointer;color:#1c1b1b;display:flex;align-items:center;transition:color .2s;" onmouseover="this.style.color='#8B0000'" onmouseout="this.style.color='#1c1b1b'">
           <span class="material-symbols-outlined" style="font-size:30px;">menu</span>
         </button>
         <a href="tel:4033437900" id="nav-cta" class="btn-red" style="display:none;align-items:center;gap:.5rem;padding:.875rem 2rem;font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;text-decoration:none;">
